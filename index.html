@@ -142,7 +142,7 @@ function shaderInfo(){
 }
 function fullText(){
   var si=shaderInfo();
-  return 'TRAFFIC JAM v21 — ERROR REPORT\nReported at: '+(new Date()).toString()+'\n'
+  return 'TRAFFIC JAM v22 — ERROR REPORT\nReported at: '+(new Date()).toString()+'\n'
     +deviceInfo()+(si?'\n'+si:'')+'\n\n--- Errors ('+COUNT+') ---\n'
     +(QUEUE.length?QUEUE.join('\n\n'):'(none captured)');
 }
@@ -701,7 +701,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     <button id="btn-sound" class="icon-btn" title="Sound on/off" aria-label="Toggle sound"><span class="btn-ico" aria-hidden="true">🔊</span><span class="btn-label">Sound</span></button>
     <button id="btn-herohl" class="icon-btn" title="Hero glow on/off" aria-label="Toggle hero glow" aria-pressed="true"><span class="btn-ico" aria-hidden="true">💚</span><span class="btn-label">Hero glow</span></button>
   </div>
-  <div class="build-marker">Traffic Jam · v21 · updated 2026-12-14</div>
+  <div class="build-marker">Traffic Jam · v22 · updated 2026-12-14</div>
 </div>
 <script>
 /* Secondary menu open/close — plain DOM, independent of which
@@ -806,14 +806,14 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
 <div class="overlay" id="garage-overlay">
   <div class="card wide">
     <h2>🚗 The Garage</h2>
-    <p style="text-align:center;">Pick a famous hero car to free from the jam, and choose which movie &amp; TV stars block its way.</p>
+    <p style="text-align:center;">Pick a hero car to free from the jam, and choose which special cars block its way.</p>
     <div class="garage-sec">Hero car — the one that escapes</div>
     <div class="garage-grid" id="hero-grid"></div>
-    <div class="garage-sec">Traffic stars — tap to include or bench</div>
+    <div class="garage-sec">Special cars — tap to include or bench</div>
     <div class="garage-grid" id="stars-grid"></div>
-    <div class="garage-note">Long vehicles (Ecto-1, Mystery Machine, A-Team Van) take the truck &amp; bus spots. Any famous car not picked is replaced by a classic Traffic Jam car.</div>
+    <div class="garage-note">Long vehicles (Wraith Wagon, Groovy Cruiser, Red Stripe Van) take the truck &amp; bus spots. Any special car not picked is replaced by a classic Traffic Jam car.</div>
     <div class="row">
-      <button id="btn-allstars" class="icon-btn" title="All-Star Jam — every star car on the board" aria-label="All-Star Jam">★</button>
+      <button id="btn-allstars" class="icon-btn" title="Special Jam — every special car on the board" aria-label="Special Jam">★</button>
       <button id="btn-classic" class="icon-btn" title="Classic Jam — the classic Traffic Jam fleet" aria-label="Classic Jam">🚗</button>
       <button id="btn-close-garage" class="icon-btn primary" title="Done" aria-label="Done">✓</button>
     </div>
@@ -827,7 +827,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     <p class="left">Your hero car is stuck in traffic. Slide the other vehicles out of the way and drive it through the <b>EXIT</b> gate on the right.</p>
     <ul>
       <li><b>Drag</b> any car or truck with the mouse (or your finger). It only slides forwards / backwards along its own direction.</li>
-      <li><b>Garage:</b> swap in famous movie &amp; TV cars — free the DeLorean, dodge KITT, the Batmobile, Ecto-1 and more.</li>
+      <li><b>Garage:</b> swap in special cars — free the Chrono Gull, dodge the Shadow Scanner, Midnight Fin, Wraith Wagon and more.</li>
       <li><b>Pass &amp; play:</b> pick 2–4 players in the ☰ menu — after every move, the turn (and the mouse!) passes to the next player.</li>
       <li>Stuck? Tap <b>Hint</b> and the glowing car is your best next move.</li>
       <li>Start with the <b>Fun</b> tier — 10 gentle levels (best 2–6 moves) — then the full original 40 challenge cards in card order: Beginner, Intermediate, Advanced, Expert.</li>
@@ -1514,23 +1514,23 @@ var STYLES = {
   truck:  {body:0x5b8e7d, cabin:0x3f6d5e, name:'Cargo Truck', big:true}
 };
 
-// ---------- Famous movie & TV cars ----------
+// ---------- Special garage cars (our own names) ----------
 // sw = two signature colors for the garage swatch; van = takes long (3-cell) spots
-var FAMOUS = {
-  delorean:  {name:'DeLorean',        from:'Back to the Future', sw:['#c9ced6','#38b6e3']},
-  ecto1:     {name:'Ecto-1',          from:'Ghostbusters',       sw:['#f4f6f8','#e8323e'], van:true},
-  kitt:      {name:'KITT',            from:'Knight Rider',       sw:['#14161c','#ff2a2a']},
-  batmobile: {name:'Batmobile',       from:'Batman',             sw:['#101319','#3b4a63']},
-  herbie:    {name:'Herbie',          from:'The Love Bug',       sw:['#f7f3e8','#2b50c8']},
-  mcqueen:   {name:'Lightning McQueen', from:'Cars · #95',       sw:['#e8323e','#ffd23f']},
-  mystery:   {name:'Mystery Machine', from:'Scooby-Doo',         sw:['#1fa8a0','#ff8c42'], van:true},
-  ateam:     {name:'A-Team Van',      from:'The A-Team',         sw:['#23262e','#e8323e'], van:true},
-  jurassic:  {name:'Jurassic Jeep',   from:'Jurassic Park',      sw:['#e8c85a','#c8352c']},
-  bluesmobile:{name:'Bluesmobile',   from:'The Blues Brothers', sw:['#f2f4f8','#171a21']}
+var SPECIAL = {
+  chronogull:  {name:'Chrono Gull',     from:'Gullwing time cruiser', sw:['#c9ced6','#38b6e3']},
+  wraithwagon:{name:'Wraith Wagon',    from:'Spook-patrol wagon',    sw:['#f4f6f8','#e8323e'], van:true},
+  shadowscanner:{name:'Shadow Scanner',from:'Scanner-nose coupe',    sw:['#14161c','#ff2a2a']},
+  midnightfin:{name:'Midnight Fin',   from:'Fin-tailed night racer',sw:['#101319','#3b4a63']},
+  daisybug:  {name:'Daisy Bug',       from:'Cheerful racing beetle · #27', sw:['#f7f3e8','#2b50c8']},
+  boltracer: {name:'Bolt Racer',      from:'Smiling stock car · #7', sw:['#e8323e','#ffd23f']},
+  groovycruiser:{name:'Groovy Cruiser',from:'Flower-power van',     sw:['#1fa8a0','#ff8c42'], van:true},
+  redstripe: {name:'Red Stripe Van',  from:'Tough team van',        sw:['#23262e','#e8323e'], van:true},
+  dinosafari:{name:'Dino Safari Jeep',from:'Safari tour jeep',      sw:['#e8c85a','#c8352c']},
+  soulsedan: {name:'Soul Sedan',      from:'Black-and-white cruiser', sw:['#f2f4f8','#171a21']}
 };
-var FAMOUS_ORDER = ['delorean','ecto1','kitt','batmobile','herbie','mcqueen','mystery','ateam','jurassic','bluesmobile'];
+var SPECIAL_ORDER = ['chronogull','wraithwagon','shadowscanner','midnightfin','daisybug','boltracer','groovycruiser','redstripe','dinosafari','soulsedan'];
 function carDisplayName(t){
-  if(FAMOUS[t]) return FAMOUS[t].name;
+  if(SPECIAL[t]) return SPECIAL[t].name;
   if(STYLES[t]) return STYLES[t].name;
   return t;
 }
@@ -1554,19 +1554,19 @@ var state = {
   level:0, cars:[], history:[], moves:0, movesBy:[0,0,0,0],
   numPlayers:1, current:0, won:false, startedAt:null, elapsed:0, timerOn:false,
   completed:{}, sound:true, heroHighlight:true,
-  heroSkin:'delorean',
-  stars:{delorean:true, ecto1:true, kitt:true, batmobile:true, herbie:true, mcqueen:true, mystery:true, ateam:true, jurassic:true, bluesmobile:true}
+  heroSkin:'chronogull',
+  stars:{chronogull:true, wraithwagon:true, shadowscanner:true, midnightfin:true, daisybug:true, boltracer:true, groovycruiser:true, redstripe:true, dinosafari:true, soulsedan:true}
 };
 // Assign skins: hero slot gets heroSkin; selected stars fill traffic slots
 // (vans first into 3-cell spots), everything else keeps its classic skin.
 function applySkins(){
-  var pool=FAMOUS_ORDER.filter(function(k){ return state.stars[k] && k!==state.heroSkin; });
+  var pool=SPECIAL_ORDER.filter(function(k){ return state.stars[k] && k!==state.heroSkin; });
   var used={};
   function take(vanOnly){
     for(var i=0;i<pool.length;i++){
       var k=pool[i];
       if(used[k]) continue;
-      if(vanOnly && !FAMOUS[k].van) continue;
+      if(vanOnly && !SPECIAL[k].van) continue;
       used[k]=true; return k;
     }
     return null;
@@ -1723,22 +1723,22 @@ window.__rhStart2D=function(reason){
   if(window.__diagStatus) window.__diagStatus('Playing in 2D mode ✓');
   if(window.__diagReady) window.__diagReady();
 
-  // ---- 2D paint table for the famous cars ----
-  var FAMOUS2D={
-    delorean:{body:'#c9ced6',cabin:'#59626e',label:'DeLorean'},
-    ecto1:{body:'#f4f6f8',cabin:'#e8323e',label:'Ecto-1'},
-    kitt:{body:'#171a21',cabin:'#05070c',label:'KITT'},
-    batmobile:{body:'#14161d',cabin:'#05070c',label:'Batmobile'},
-    herbie:{body:'#f7f3e8',cabin:'#2b50c8',label:'Herbie · 53'},
-    mcqueen:{body:'#e8323e',cabin:'#ffd23f',label:'McQueen · 95'},
-    mystery:{body:'#1fa8a0',cabin:'#ff8c42',label:'Mystery Machine'},
-    ateam:{body:'#2b2e36',cabin:'#e8323e',label:'A-Team Van'},
-    jurassic:{body:'#e8c85a',cabin:'#c8352c',label:'Jurassic Jeep'},
-    bluesmobile:{body:'#eef1f5',cabin:'#171a21',label:'Bluesmobile'}
+  // ---- 2D paint table for the special cars ----
+  var SPECIAL2D={
+    chronogull:{body:'#c9ced6',cabin:'#59626e',label:'Chrono Gull'},
+    wraithwagon:{body:'#f4f6f8',cabin:'#e8323e',label:'Wraith Wagon'},
+    shadowscanner:{body:'#171a21',cabin:'#05070c',label:'Shadow Scanner'},
+    midnightfin:{body:'#14161d',cabin:'#05070c',label:'Midnight Fin'},
+    daisybug:{body:'#f7f3e8',cabin:'#2b50c8',label:'Daisy · 27'},
+    boltracer:{body:'#e8323e',cabin:'#ffd23f',label:'Bolt · 7'},
+    groovycruiser:{body:'#1fa8a0',cabin:'#ff8c42',label:'Groovy Cruiser'},
+    redstripe:{body:'#2b2e36',cabin:'#e8323e',label:'Red Stripe Van'},
+    dinosafari:{body:'#e8c85a',cabin:'#c8352c',label:'Dino Safari Jeep'},
+    soulsedan:{body:'#eef1f5',cabin:'#171a21',label:'Soul Sedan'}
   };
   function hex(n){ return '#'+('000000'+(n>>>0).toString(16)).slice(-6); }
   function carPaint(t){
-    if(FAMOUS2D[t]) return FAMOUS2D[t];
+    if(SPECIAL2D[t]) return SPECIAL2D[t];
     var st=STYLES[t]||STYLES.sky;
     return {body:hex(st.body), cabin:hex(st.cabin), label:st.name};
   }
@@ -1871,7 +1871,7 @@ window.__rhStart2D=function(reason){
     var stars = state.moves<=lvl.par ? 3 : (state.moves<=Math.ceil(lvl.par*1.8) ? 2 : 1);
     setTimeout(function(){
       overlayShown2=true;
-      $2('win-title').textContent='The '+carDisplayName(state.cars[0].t)+' escaped!';
+      $2('win-title').textContent='You escaped!';
       $2('win-stars').innerHTML='★'.repeat(stars)+'<span class="off">'+'★'.repeat(3-stars)+'</span>';
       $2('win-stats').innerHTML='<b>'+lvl.name+'</b> ('+lvl.diff+') cleared in <b>'+state.moves+' moves</b> · best possible <b>'+lvl.par+'</b>';
       var wp=$2('win-players');
@@ -1906,7 +1906,7 @@ window.__rhStart2D=function(reason){
   function refreshGarage2(){
     var hg=$2('hero-grid'); hg.innerHTML='';
     var opts=[{k:'hero', name:'Red Rocket', from:'Classic Traffic Jam', sw:['#e8323e','#8f1d28']}];
-    FAMOUS_ORDER.forEach(function(k){ opts.push({k:k, name:FAMOUS[k].name, from:FAMOUS[k].from, sw:FAMOUS[k].sw}); });
+    SPECIAL_ORDER.forEach(function(k){ opts.push({k:k, name:SPECIAL[k].name, from:SPECIAL[k].from, sw:SPECIAL[k].sw}); });
     opts.forEach(function(o){
       var b=carBtn2(o.k,o.name,o.from,o.sw);
       if(state.heroSkin===o.k) b.classList.add('sel');
@@ -1917,8 +1917,8 @@ window.__rhStart2D=function(reason){
       hg.appendChild(b);
     });
     var sg=$2('stars-grid'); sg.innerHTML='';
-    FAMOUS_ORDER.forEach(function(k){
-      var f=FAMOUS[k];
+    SPECIAL_ORDER.forEach(function(k){
+      var f=SPECIAL[k];
       var b=carBtn2(k, f.name, f.from+(f.van?' · long':''), f.sw);
       b.setAttribute('aria-pressed', state.stars[k]?'true':'false');
       if(state.stars[k]) b.classList.add('sel');
@@ -1947,12 +1947,12 @@ window.__rhStart2D=function(reason){
     $2('btn-garage').addEventListener('click', function(){ refreshGarage2(); $2('garage-overlay').classList.add('show'); });
     $2('btn-close-garage').addEventListener('click', function(){ $2('garage-overlay').classList.remove('show'); });
     $2('btn-allstars').addEventListener('click', function(){
-      FAMOUS_ORDER.forEach(function(k){ state.stars[k]=true; });
-      if(state.heroSkin==='hero') state.heroSkin='delorean';
-      applySkins(); refreshGarage2(); toast2('All-Star Jam — every star car is on the board!');
+      SPECIAL_ORDER.forEach(function(k){ state.stars[k]=true; });
+      if(state.heroSkin==='hero') state.heroSkin='chronogull';
+      applySkins(); refreshGarage2(); toast2('Special Jam — every special car is on the board!');
     });
     $2('btn-classic').addEventListener('click', function(){
-      FAMOUS_ORDER.forEach(function(k){ state.stars[k]=false; });
+      SPECIAL_ORDER.forEach(function(k){ state.stars[k]=false; });
       state.heroSkin='hero';
       applySkins(); refreshGarage2(); toast2('Classic Jam — the classic Traffic Jam fleet.');
     });
@@ -2497,7 +2497,7 @@ function wheel(x,z,r){
   g.position.set(x, r, z); return g;
 }
 function buildVehicleMesh(carDef){
-  if(FAMOUS[carDef.t]) return buildFamous(carDef);
+  if(SPECIAL[carDef.t]) return buildSpecial(carDef);
   var st=STYLES[carDef.t]||STYLES.sky;
   var len=carDef.l, L=len-0.16, W=0.8;
   var paint=new THREE.MeshPhysicalMaterial({color:st.body, roughness:0.32, metalness:0.08, clearcoat:0.8, clearcoatRoughness:0.25});
@@ -2583,7 +2583,7 @@ function buildVehicleMesh(carDef){
 }
 
 
-// ---------- famous car factory ----------
+// ---------- special car factory ----------
 // Decal textures drawn on canvas: number roundels, logos, lettering.
 function makeTex(w,h,draw){
   var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
@@ -2609,7 +2609,7 @@ function sidePlanes(tex,w,h,x,y,W){
   });
   return grp;
 }
-function buildFamous(carDef){
+function buildSpecial(carDef){
   var key=carDef.t, len=carDef.l, L=len-0.16, W=0.82;
   var g=new THREE.Group();
   var chrome=std(0xd7dde8,0.25,0.8), black=std(0x14161c,0.5,0.2);
@@ -2628,7 +2628,7 @@ function buildFamous(carDef){
     });
   }
 
-  if(key==='delorean'){
+  if(key==='chronogull'){
     var steel=new THREE.MeshStandardMaterial({color:0xc9ced6, roughness:0.34, metalness:0.85});
     var body=RB(L,0.3,W,0.05,steel); body.position.y=0.34; g.add(body);
     var nose=RB(0.55,0.15,W-0.08,0.04,steel); nose.position.set(L/2-0.22,0.27,0); nose.rotation.z=-0.16; g.add(nose);
@@ -2641,15 +2641,15 @@ function buildFamous(carDef){
       var dwin=RB(L*0.3,0.02,0.34,0.01,glassMat);
       dwin.position.set(-L*0.05,0.88,s*0.31); dwin.rotation.x=s*0.95; g.add(dwin);
     });
-    // flux capacitor glow between the seats, visible from behind/above
+    // time-core glow between the seats, visible from behind/above
     var flux=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.2,0.2),
       new THREE.MeshStandardMaterial({color:0x9be8ff, emissive:0x38b6e3, emissiveIntensity:1.6}));
-    flux.position.set(-L*0.3,0.62,0); flux.name='fluxGlow'; g.add(flux);
+    flux.position.set(-L*0.3,0.62,0); flux.name='coreGlow'; g.add(flux);
     // rear louvres + vents
     for(var i=0;i<3;i++){ var lv=RB(0.3,0.03,W-0.24,0.01,black); lv.position.set(-L/2+0.22+i*0.02,0.56-i*0.05,0); lv.rotation.z=0.35; g.add(lv); }
     addWheels(0.14);
   }
-  else if(key==='ecto1'){
+  else if(key==='wraithwagon'){
     var white=paint(0xf4f6f8,0.4);
     var body2=RB(L,0.78,W,0.08,white); body2.position.y=0.55; g.add(body2);
     var band2=RB(L-0.25,0.3,W+0.03,0.04,glassMat); band2.position.y=0.72; g.add(band2);
@@ -2659,7 +2659,7 @@ function buildFamous(carDef){
       var fin=RB(0.5,0.3,0.06,0.02,paint(0xe8323e,0.4));
       fin.position.set(-L/2+0.22,0.82,s*(W/2-0.05)); fin.rotation.z=0.25; g.add(fin);
     });
-    // roof rack + ghost-hunting kit
+    // roof rack + spook-patrol kit
     var rack=RB(L*0.52,0.05,W-0.2,0.02,std(0x8b93a1,0.5,0.5)); rack.position.set(-0.05,1.0,0); g.add(rack);
     var tank=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.55,10), std(0x38b6e3,0.4,0.3));
     tank.rotation.z=Math.PI/2; tank.position.set(-0.12,1.12,0.18); tank.castShadow=true; g.add(tank);
@@ -2667,13 +2667,13 @@ function buildFamous(carDef){
     var dish=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.12,12,1,true), chrome);
     dish.position.set(-0.42,1.14,-0.12); dish.rotation.z=0.7; g.add(dish);
     // light bar: red + white, blinking
-    var eg=new THREE.Group(); eg.name='ectoLights';
+    var eg=new THREE.Group(); eg.name='wraithLights';
     var er=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8), new THREE.MeshStandardMaterial({color:0xff3b30, emissive:0xff3b30, emissiveIntensity:1.5}));
     er.position.x=-0.13; eg.add(er);
     var ew=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8), new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:0.4}));
     ew.position.x=0.13; eg.add(ew);
     eg.position.set(L*0.28,1.06,0); g.add(eg);
-    // no-ghost logo on both flanks
+    // spook logo on both flanks
     var logo=makeTex(128,128,function(g2){
       g2.beginPath(); g2.arc(64,64,56,0,7); g2.fillStyle='#ffffff'; g2.fill();
       g2.fillStyle='#dfe6ee'; g2.beginPath();
@@ -2688,7 +2688,7 @@ function buildFamous(carDef){
     var bump=RB(0.07,0.13,W-0.08,0.03,chrome); bump.position.set(L/2+0.01,0.24,0); g.add(bump);
     addWheels(0.16);
   }
-  else if(key==='kitt'){
+  else if(key==='shadowscanner'){
     var kb=paint(0x14161c,0.22,0.3);
     var body3=RB(L,0.3,W,0.08,kb); body3.position.y=0.33; g.add(body3);
     var nose3=RB(0.5,0.13,W-0.14,0.05,kb); nose3.position.set(L/2-0.2,0.28,0); nose3.rotation.z=-0.1; g.add(nose3);
@@ -2696,7 +2696,7 @@ function buildFamous(carDef){
     canopy.position.set(-L*0.03,0.58,0); g.add(canopy);
     var tail3=RB(0.06,0.16,W-0.1,0.02,black); tail3.position.set(-L/2-0.01,0.42,0); g.add(tail3);
     // the red scanner, sweeping in the nose
-    var sg=new THREE.Group(); sg.name='kittScanner';
+    var sg=new THREE.Group(); sg.name='scannerBar';
     for(var si=0;si<5;si++){
       var seg=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.05,0.09),
         new THREE.MeshStandardMaterial({color:0xff2a2a, emissive:0xff1a1a, emissiveIntensity:0.2}));
@@ -2705,14 +2705,14 @@ function buildFamous(carDef){
     sg.position.set(L/2+0.03,0.33,0); g.add(sg);
     addWheels(0.135,black);
   }
-  else if(key==='batmobile'){
+  else if(key==='midnightfin'){
     var bb=paint(0x101319,0.28,0.35);
     var body4=RB(L,0.32,W-0.04,0.07,bb); body4.position.y=0.34; g.add(body4);
     var nose4=RB(0.55,0.18,W-0.3,0.05,bb); nose4.position.set(L/2-0.2,0.3,0); nose4.rotation.z=-0.13; g.add(nose4);
     var bubble=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,12),
       new THREE.MeshPhysicalMaterial({color:0x0a0e18, roughness:0.05, metalness:0.2, clearcoat:1}));
     bubble.scale.set(1.25,0.72,0.95); bubble.position.set(0.02,0.56,0); bubble.castShadow=true; g.add(bubble);
-    // bat fins at the rear
+    // tail fins at the rear
     [1,-1].forEach(function(s){
       var fin2=RB(0.42,0.4,0.045,0.015,bb);
       fin2.position.set(-L/2+0.2,0.68,s*(W/2-0.06)); fin2.rotation.z=0.32; g.add(fin2);
@@ -2730,7 +2730,7 @@ function buildFamous(carDef){
     flame.position.set(-L/2-0.2,0.4,0); g.add(flame);
     addWheels(0.14,black);
   }
-  else if(key==='herbie'){
+  else if(key==='daisybug'){
     var hw=paint(0xf7f3e8,0.42);
     var body5=RB(L,0.34,W,0.12,hw); body5.position.y=0.35; g.add(body5);
     var dome=new THREE.Mesh(new THREE.SphereGeometry(0.42,18,12), hw);
@@ -2747,14 +2747,14 @@ function buildFamous(carDef){
     var sBlue=RB(L-0.06,0.025,0.11,0.01,paint(0x2b50c8,0.4)); sBlue.position.set(0,0.72,-0.085); g.add(sBlue);
     var sRed2=RB(L-0.02,0.03,0.11,0.01,paint(0xd23b2e,0.4)); sRed2.position.set(0,0.53,0.085); g.add(sRed2);
     var sBlue2=RB(L-0.02,0.03,0.11,0.01,paint(0x2b50c8,0.4)); sBlue2.position.set(0,0.53,-0.085); g.add(sBlue2);
-    // 53 roundels on the doors
-    g.add(sidePlanes(roundelTex('53','#d23b2e'),0.4,0.4,-0.02,0.38,W));
+    // 27 roundels on the doors
+    g.add(sidePlanes(roundelTex('27','#d23b2e'),0.4,0.4,-0.02,0.38,W));
     [-0.24,0.24].forEach(function(dz){
       var hl=new THREE.Mesh(new THREE.SphereGeometry(0.075,12,10), lightMat); hl.position.set(L/2-0.05,0.44,dz); g.add(hl);
     });
     addWheels(0.14);
   }
-  else if(key==='mcqueen'){
+  else if(key==='boltracer'){
     var mr=paint(0xe8323e,0.3);
     var body6=RB(L,0.3,W+0.02,0.1,mr); body6.position.y=0.33; g.add(body6);
     var nose6=RB(0.45,0.14,W-0.06,0.06,mr); nose6.position.set(L/2-0.18,0.27,0); nose6.rotation.z=-0.08; g.add(nose6);
@@ -2773,19 +2773,19 @@ function buildFamous(carDef){
       var post=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.18,0.05), black);
       post.position.set(-L/2+0.09,0.55,dz); g.add(post);
     });
-    // lightning bolt + 95 on the flanks
+    // lightning bolt + 7 on the flanks
     var bolt=makeTex(256,128,function(g2){
       g2.fillStyle='#ffd23f'; g2.beginPath();
       g2.moveTo(120,6); g2.lineTo(52,74); g2.lineTo(96,74); g2.lineTo(66,122); g2.lineTo(150,44); g2.lineTo(104,44);
       g2.closePath(); g2.fill();
-      g2.fillStyle='#ffffff'; g2.font='900 56px Arial'; g2.textAlign='center'; g2.fillText('95',196,84);
+      g2.fillStyle='#ffffff'; g2.font='900 56px Arial'; g2.textAlign='center'; g2.fillText('7',196,84);
     });
     g.add(sidePlanes(bolt,0.85,0.42,-0.05,0.36,W+0.02));
     // smile grille
     var smile=RB(0.04,0.09,0.44,0.02,std(0xffffff,0.4,0)); smile.position.set(L/2+0.03,0.24,0); g.add(smile);
     addWheels(0.145,std(0xffd23f,0.4,0.3));
   }
-  else if(key==='mystery'){
+  else if(key==='groovycruiser'){
     var teal=paint(0x1fa8a0,0.45), lime=paint(0x8fd14f,0.5), orange=paint(0xff8c42,0.45);
     var body7=RB(L,0.8,W,0.07,teal); body7.position.y=0.56; g.add(body7);
     var lowBand=RB(L-0.02,0.26,W+0.02,0.03,lime); lowBand.position.y=0.3; g.add(lowBand);
@@ -2804,12 +2804,12 @@ function buildFamous(carDef){
     });
     var nameTex=makeTex(512,96,function(g2){
       g2.fillStyle='#ff8c42'; g2.font='900 44px Arial'; g2.textAlign='center'; g2.textBaseline='middle';
-      g2.fillText('THE MYSTERY MACHINE',256,50);
+      g2.fillText('THE GROOVY CRUISER',256,50);
     });
     g.add(sidePlanes(nameTex,1.15,0.22,-0.05,0.9,W));
     addWheels(0.16);
   }
-  else if(key==='ateam'){
+  else if(key==='redstripe'){
     var grey=paint(0x9aa0a8,0.5), blk=paint(0x23262e,0.4);
     var body8=RB(L,0.5,W,0.06,grey); body8.position.y=0.42; g.add(body8);
     var top8=RB(L-0.06,0.34,W,0.05,blk); top8.position.y=0.82; g.add(top8);
@@ -2824,7 +2824,7 @@ function buildFamous(carDef){
     var bar8=RB(0.06,0.3,0.6,0.02,std(0x555c66,0.4,0.6)); bar8.position.set(L/2+0.05,0.35,0); g.add(bar8);
     addWheels(0.16,std(0xc0272d,0.45,0.2));
   }
-  else if(key==='jurassic'){
+  else if(key==='dinosafari'){
     var tan=paint(0xe8c85a,0.5), red=paint(0xc8352c,0.45);
     var body9=RB(L,0.36,W,0.05,tan); body9.position.y=0.38; g.add(body9);
     var hoodStripe=RB(0.6,0.03,0.3,0.01,red); hoodStripe.position.set(L/2-0.35,0.58,0); g.add(hoodStripe);
@@ -2844,17 +2844,17 @@ function buildFamous(carDef){
     // spare tyre on the back
     var spare=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.055,10,20), tyreMat);
     spare.position.set(-L/2-0.05,0.45,0); spare.rotation.y=Math.PI/2; spare.castShadow=true; g.add(spare);
-    // JP plate
+    // DS plate
     var jpTex=makeTex(128,128,function(g2){
       g2.fillStyle='#ffffff'; g2.fillRect(8,8,112,112);
       g2.fillStyle='#c8352c'; g2.font='900 58px Arial'; g2.textAlign='center'; g2.textBaseline='middle';
-      g2.fillText('JP',64,66);
+      g2.fillText('DS',64,66);
     });
     g.add(sidePlanes(jpTex,0.3,0.3,L*0.28,0.38,W));
     lights(0.42);
     addWheels(0.15);
   }
-  else if(key==='bluesmobile'){
+  else if(key==='soulsedan'){
     var bw=paint(0xf2f4f8,0.4), bk=paint(0x171a21,0.4);
     var body10=RB(L,0.34,W,0.06,bk); body10.position.y=0.36; g.add(body10);
     // white door panels + white roof = the black-and-white
@@ -2863,7 +2863,7 @@ function buildFamous(carDef){
     });
     var cabin10=RB(L*0.44,0.26,W-0.18,0.06,glassMat); cabin10.position.set(-0.02,0.64,0); g.add(cabin10);
     var roof10=RB(L*0.4,0.05,W-0.24,0.02,bw); roof10.position.set(-0.02,0.79,0); g.add(roof10);
-    // roof loudspeaker (it's got a cop motor, cop tyres… and a PA)
+    // roof loudspeaker
     var paBase=RB(0.2,0.08,0.2,0.02,std(0x555c66,0.5,0.4)); paBase.position.set(0.05,0.86,0); g.add(paBase);
     var horn=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.26,14,1,true), std(0x8b93a1,0.4,0.6));
     horn.rotation.z=-Math.PI/2; horn.position.set(0.22,0.9,0); horn.castShadow=true; g.add(horn);
@@ -3064,7 +3064,7 @@ function onWin(){
   var stars = state.moves<=lvl.par ? 3 : (state.moves<=Math.ceil(lvl.par*1.8) ? 2 : 1);
   setTimeout(function(){
     document.getElementById('win-title').textContent =
-      'The '+carDisplayName(state.cars[0].t)+' escaped!';
+      'You escaped!';
     document.getElementById('win-stars').innerHTML =
       '★'.repeat(stars)+'<span class="off">'+'★'.repeat(3-stars)+'</span>';
     document.getElementById('win-stats').innerHTML =
@@ -3173,7 +3173,7 @@ function carBtn(k, name, from, sw){
 function refreshGarage(){
   var hg=$('hero-grid'); hg.innerHTML='';
   var opts=[{k:'hero', name:'Red Rocket', from:'Classic Traffic Jam', sw:['#e8323e','#8f1d28']}];
-  FAMOUS_ORDER.forEach(function(k){ opts.push({k:k, name:FAMOUS[k].name, from:FAMOUS[k].from, sw:FAMOUS[k].sw}); });
+  SPECIAL_ORDER.forEach(function(k){ opts.push({k:k, name:SPECIAL[k].name, from:SPECIAL[k].from, sw:SPECIAL[k].sw}); });
   opts.forEach(function(o){
     var b=carBtn(o.k,o.name,o.from,o.sw);
     if(state.heroSkin===o.k) b.classList.add('sel');
@@ -3184,8 +3184,8 @@ function refreshGarage(){
     hg.appendChild(b);
   });
   var sg=$('stars-grid'); sg.innerHTML='';
-  FAMOUS_ORDER.forEach(function(k){
-    var f=FAMOUS[k];
+  SPECIAL_ORDER.forEach(function(k){
+    var f=SPECIAL[k];
     var b=carBtn(k, f.name, f.from+(f.van?' · long':''), f.sw);
     b.setAttribute('aria-pressed', state.stars[k]?'true':'false');
     if(state.stars[k]) b.classList.add('sel');
@@ -3202,12 +3202,12 @@ window.__rhHudWired=true;
 $('btn-garage').addEventListener('click', function(){ refreshGarage(); $('garage-overlay').classList.add('show'); });
 $('btn-close-garage').addEventListener('click', function(){ $('garage-overlay').classList.remove('show'); });
 $('btn-allstars').addEventListener('click', function(){
-  FAMOUS_ORDER.forEach(function(k){ state.stars[k]=true; });
-  if(state.heroSkin==='hero') state.heroSkin='delorean';
-  applyGarageChange(); toast('All-Star Jam — every star car is on the board!');
+  SPECIAL_ORDER.forEach(function(k){ state.stars[k]=true; });
+  if(state.heroSkin==='hero') state.heroSkin='chronogull';
+  applyGarageChange(); toast('Special Jam — every special car is on the board!');
 });
 $('btn-classic').addEventListener('click', function(){
-  FAMOUS_ORDER.forEach(function(k){ state.stars[k]=false; });
+  SPECIAL_ORDER.forEach(function(k){ state.stars[k]=false; });
   state.heroSkin='hero';
   applyGarageChange(); toast('Classic Jam — the classic Traffic Jam fleet.');
 });
@@ -3348,9 +3348,10 @@ function animate(){
     }
     /* Signature-light animation belongs to the HERO only (mesh index
        0 — whichever skin the Garage made hero). Every traffic car is
-       fully static: Ecto-1's roof bar is solid red with a steady
-       white lamp, KITT's scanner is a still red bar, the police bar
-       is steady, and a traffic DeLorean's flux capacitor holds a
+       fully static: the Wraith Wagon's roof bar is solid red with
+       a steady white lamp, the Shadow Scanner's scanner is a still
+       red bar, the police bar is steady, and a traffic Chrono
+       Gull's time core holds a
        constant glow with no pulse. Keyed on index, not skin, so
        changing the hero in the Garage moves the animation with it
        and the old hero goes still. */
@@ -3361,12 +3362,12 @@ function animate(){
         pl.children[0].material.emissiveIntensity=isHero?((Math.sin(t*9)>0)?1.8:0.15):1.0;
         pl.children[1].material.emissiveIntensity=isHero?((Math.sin(t*9)>0)?0.15:1.8):1.0;
       }
-      var el=m.getObjectByName('ectoLights');
+      var el=m.getObjectByName('wraithLights');
       if(el){
         el.children[0].material.emissiveIntensity=isHero?((Math.sin(t*7)>0)?1.9:0.1):1.3;
         el.children[1].material.emissiveIntensity=isHero?((Math.sin(t*7)>0)?0.1:1.4):0.4;
       }
-      var ks=m.getObjectByName('kittScanner');
+      var ks=m.getObjectByName('scannerBar');
       if(ks){
         if(isHero){ var ph=(t*1.3)%2; var pos=ph<1?ph:2-ph;
           ks.children.forEach(function(seg,i){
