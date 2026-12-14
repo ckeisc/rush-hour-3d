@@ -12,23 +12,24 @@
      iOS Safari has no automatic install prompt: the Apple meta
      tags + apple-touch-icon below are what Share → Add to Home
      Screen uses for the standalone fullscreen launch. -->
-<meta name="description" content="Slide the cars, free the red hero car, and escape the traffic jam — a 3D sliding-block puzzle with 20 levels." />
+<meta name="description" content="Slide the cars, free the red hero car, and escape the traffic jam — a 3D sliding-block puzzle with a gentle Fun intro tier plus the full 40 challenge cards." />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#87b5d9" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a2340" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Rush Hour 3D" />
-<meta name="application-name" content="Rush Hour 3D" />
+<meta name="apple-mobile-web-app-title" content="Traffic Jam" />
+<meta name="application-name" content="Traffic Jam" />
 <link rel="manifest" href="assets/manifest.json" />
 <script>
 /* ============================================================
    PWA / STANDALONE DETECTION — runs before any CSS paints.
    iOS 26 applies a system "Liquid Glass" scroll-edge blur
-   across roughly the top 107pt of installed (standalone) web
-   apps. There is no CSS/JS switch to turn it off, so in PWA
-   mode — and ONLY in PWA mode — we push the top HUD below
-   that band via --pwa-top-extra (see the main stylesheet).
+   across the top of installed (standalone) web apps. There
+   is no CSS/JS switch to turn it off. The band was measured on-device (ruler page, 2026-11-26): the glass ends at
+   about 40px. So in PWA mode — and ONLY in PWA mode — the
+   top HUD renders at about 40px from the top, just below
+   the band, via --pwa-top-extra (see the main stylesheet).
    In a normal browser tab the extra offset stays 0 and the
    layout is exactly as before.
    Detection covers every platform's signal:
@@ -141,7 +142,7 @@ function shaderInfo(){
 }
 function fullText(){
   var si=shaderInfo();
-  return 'RUSH HOUR 3D v17 — ERROR REPORT\nReported at: '+(new Date()).toString()+'\n'
+  return 'TRAFFIC JAM v21 — ERROR REPORT\nReported at: '+(new Date()).toString()+'\n'
     +deviceInfo()+(si?'\n'+si:'')+'\n\n--- Errors ('+COUNT+') ---\n'
     +(QUEUE.length?QUEUE.join('\n\n'):'(none captured)');
 }
@@ -308,18 +309,24 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
   }
 </style>
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-<title>Rush Hour 3D</title>
+<title>Traffic Jam</title>
 <style>
   :root{
-    /* PWA-only top clearance: 0 in a browser tab. When the
+    /* PWA-only top placement: 0 in a browser tab. When the
        early detection script adds html.pwa-standalone, this
-       becomes 68px, so the top HUD's total distance from the
-       physical top is ~10px + safe-area (≈47–59px on modern
-       iPhones) + 68px ≈ 125–137px — safely below the ~107pt
-       iOS 26 Liquid Glass blur band. The band then only ever
-       covers empty sky/scene, never text. */
+       becomes calc(30px − safe-area-inset-top), so the top
+       HUD's total distance from the physical top is
+       10px base + safe-area + extra = ~40px regardless of
+       the device's safe-area inset — right where the ruler
+       measurement (2026-11-26) says the iOS 26 Liquid Glass
+       blur band ends (~40px). On narrow screens the base is
+       6px, so the bar sits at ~36px there. The other
+       top-anchored elements (toast, mode banner, diag badge)
+       use the same variable, so they shift up with the bar
+       and keep their spacing below it. */
     --pwa-top-extra:0px;
     --ink:#f4f6fb;
     --ink-dim:#b9c2d8;
@@ -339,7 +346,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     --c-par:#ff6fa5;
     --c-moves:#4ade80;
   }
-  html.pwa-standalone{ --pwa-top-extra:68px; }
+  html.pwa-standalone{ --pwa-top-extra:calc(30px - env(safe-area-inset-top, 0px)); }
   @media (prefers-color-scheme: light){
     :root{
       --ink:#1c2338;
@@ -501,6 +508,9 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
   .btn-ico{font-size:19px; line-height:1; width:27px; text-align:center; flex:none;}
   .btn-label{font-size:14px; font-weight:900;}
   .level-list{display:flex; flex-direction:column; gap:4px; max-height:34dvh; overflow:auto; padding-right:2px;}
+  .lvl-group{display:flex; align-items:center; gap:7px; font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); margin:7px 2px 1px;}
+  .lvl-group:first-child{margin-top:0;}
+  .lvl-group .lg-dot{width:9px; height:9px; border-radius:50%; flex:none; box-shadow:inset 0 -2px 3px rgba(0,0,0,.25);}
   button.lvl-row{
     width:100%; justify-content:flex-start; gap:9px; padding:7px 10px; min-height:38px;
     font-variant-numeric:tabular-nums; text-align:left;
@@ -514,7 +524,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
   button.lvl-row .lr-dot{width:10px; height:10px; border-radius:50%; flex:none; box-shadow:inset 0 -2px 3px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.2);}
   button.lvl-row .lr-jam{font-size:10.5px; font-weight:800; color:var(--ink-dim); white-space:nowrap;}
   /* difficulty dot on the top info bar + the legend in the menu */
-  #diff-dot{width:11px; height:11px; border-radius:50%; background:#22c55e; flex:none; align-self:center; box-shadow:0 0 0 2px rgba(255,255,255,.4), 0 1px 3px rgba(0,0,0,.35);}
+  #diff-dot{width:11px; height:11px; border-radius:50%; background:#a855f7; flex:none; align-self:center; box-shadow:0 0 0 2px rgba(255,255,255,.4), 0 1px 3px rgba(0,0,0,.35);}
   .legend{display:flex; flex-wrap:wrap; gap:5px 12px; margin:0 0 8px; font-size:11.5px; font-weight:800; color:var(--ink-dim);}
   .legend > span{display:inline-flex; align-items:center; gap:5px;}
   .legend .lg-dot{width:9px; height:9px; border-radius:50%; flex:none; box-shadow:inset 0 -2px 3px rgba(0,0,0,.25);}
@@ -612,8 +622,8 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
 </div>
 <button id="diag-badge" type="button">⚠ Error — tap to view</button>
 
-<div id="scene" aria-label="Rush Hour 3D game board"></div>
-<canvas id="board2d" aria-label="Rush Hour board (2D mode)"></canvas>
+<div id="scene" aria-label="Traffic Jam game board"></div>
+<canvas id="board2d" aria-label="Traffic Jam board (2D mode)"></canvas>
 <div id="mode-banner" role="status">3D unavailable on this browser — playing in 2D mode<span class="tip" id="mode-banner-tip" style="display:none;">Tip: this is Edge on iOS — try plain Safari for 3D.</span></div>
 
 <!-- TOP HUD — two lines of basic info in bright colors: line 1
@@ -629,8 +639,8 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     <div class="hud-box" id="info-bar" aria-label="Level info">
     <div class="topbar-content">
       <div class="info-line info-line1">
-        <span id="diff-dot" title="Difficulty: Beginner"></span>
-        <span class="info-level">Level <span id="level-num">1</span>/20</span>
+        <span id="diff-dot" title="Difficulty: Fun"></span>
+        <span class="info-level">Level <span id="level-num">1</span>/50</span>
         <span class="info-sep" aria-hidden="true">·</span>
         <span id="level-name">First Drive</span>
       </div>
@@ -666,12 +676,13 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
      Inside this menu every item shows its icon AND a text label;
      only the top-level buttons stay icon-only. -->
 <div id="menu-panel" class="plate" hidden>
-  <div class="menu-sec">Level — challenge cards</div>
+  <div class="menu-sec">Level — Fun intro + all 40 challenge cards</div>
   <div class="legend" aria-label="Difficulty colors">
-    <span><span class="lg-dot" style="background:#22c55e"></span>Beginner</span>
-    <span><span class="lg-dot" style="background:#eab308"></span>Intermediate</span>
-    <span><span class="lg-dot" style="background:#f97316"></span>Advanced</span>
-    <span><span class="lg-dot" style="background:#ef4444"></span>Expert</span>
+    <span><span class="lg-dot" style="background:#a855f7"></span>Fun 1–10</span>
+    <span><span class="lg-dot" style="background:#22c55e"></span>Beginner 11–20</span>
+    <span><span class="lg-dot" style="background:#f97316"></span>Intermediate 21–30</span>
+    <span><span class="lg-dot" style="background:#3b82f6"></span>Advanced 31–40</span>
+    <span><span class="lg-dot" style="background:#ef4444"></span>Expert 41–50</span>
   </div>
   <div id="level-btns" class="level-list" aria-label="Levels"></div>
   <div class="menu-sec">Mode</div>
@@ -690,7 +701,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     <button id="btn-sound" class="icon-btn" title="Sound on/off" aria-label="Toggle sound"><span class="btn-ico" aria-hidden="true">🔊</span><span class="btn-label">Sound</span></button>
     <button id="btn-herohl" class="icon-btn" title="Hero glow on/off" aria-label="Toggle hero glow" aria-pressed="true"><span class="btn-ico" aria-hidden="true">💚</span><span class="btn-label">Hero glow</span></button>
   </div>
-  <div class="build-marker">Rush Hour 3D · v17 · updated 2026-11-26</div>
+  <div class="build-marker">Traffic Jam · v21 · updated 2026-12-14</div>
 </div>
 <script>
 /* Secondary menu open/close — plain DOM, independent of which
@@ -701,6 +712,11 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
   function setOpen(open){
     panel.hidden=!open;
     btn.setAttribute('aria-expanded', open?'true':'false');
+    if(open){
+      var list=document.getElementById('level-btns');
+      var sel=list&&list.querySelector('.lvl-row.sel');
+      if(list&&sel) list.scrollTop=Math.max(0, sel.offsetTop-list.offsetTop-list.clientHeight/2+sel.offsetHeight/2);
+    }
   }
   btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(panel.hidden); });
   document.addEventListener('click', function(e){
@@ -795,10 +811,10 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
     <div class="garage-grid" id="hero-grid"></div>
     <div class="garage-sec">Traffic stars — tap to include or bench</div>
     <div class="garage-grid" id="stars-grid"></div>
-    <div class="garage-note">Long vehicles (Ecto-1, Mystery Machine, A-Team Van) take the truck &amp; bus spots. Any famous car not picked is replaced by a classic Rush Hour car.</div>
+    <div class="garage-note">Long vehicles (Ecto-1, Mystery Machine, A-Team Van) take the truck &amp; bus spots. Any famous car not picked is replaced by a classic Traffic Jam car.</div>
     <div class="row">
       <button id="btn-allstars" class="icon-btn" title="All-Star Jam — every star car on the board" aria-label="All-Star Jam">★</button>
-      <button id="btn-classic" class="icon-btn" title="Classic Jam — the original Rush Hour fleet" aria-label="Classic Jam">🚗</button>
+      <button id="btn-classic" class="icon-btn" title="Classic Jam — the classic Traffic Jam fleet" aria-label="Classic Jam">🚗</button>
       <button id="btn-close-garage" class="icon-btn primary" title="Done" aria-label="Done">✓</button>
     </div>
   </div>
@@ -814,6 +830,7 @@ if(document.addEventListener) document.addEventListener('DOMContentLoaded',wire)
       <li><b>Garage:</b> swap in famous movie &amp; TV cars — free the DeLorean, dodge KITT, the Batmobile, Ecto-1 and more.</li>
       <li><b>Pass &amp; play:</b> pick 2–4 players in the ☰ menu — after every move, the turn (and the mouse!) passes to the next player.</li>
       <li>Stuck? Tap <b>Hint</b> and the glowing car is your best next move.</li>
+      <li>Start with the <b>Fun</b> tier — 10 gentle levels (best 2–6 moves) — then the full original 40 challenge cards in card order: Beginner, Intermediate, Advanced, Expert.</li>
       <li><span class="kbd">U</span> undo &nbsp;<span class="kbd">R</span> reset &nbsp;<span class="kbd">H</span> hint</li>
     </ul>
     <div class="row"><button id="btn-close-help" class="icon-btn primary" title="Let's play" aria-label="Let's play">▶</button></div>
@@ -840,56 +857,133 @@ window.__threeReady = !!window.THREE;
 'use strict';
 if(window.__diagStatus) window.__diagStatus('Starting game…');
 /* ============================================================
-   RUSH HOUR 3D — a 6x6 sliding-block traffic jam in three.js
+   TRAFFIC JAM — a 6x6 sliding-block traffic jam in three.js
    ============================================================ */
 
-// ---------- Levels: 20 puzzles in a gradual ramp. Levels 1-4
-// are purpose-built warm-ups for kids (BFS-verified par 2, 3, 4
-// and 4, with only 4-7 cars) so a first-time player wins fast
-// and learns how to drag. Levels 5-20 are authentic cards from
-// the original 40-card Rush Hour set (layouts as documented for
-// the game's puzzles.com set in Princeton COS 402's jams.txt),
-// sequenced easiest-first; every par was computed with a BFS
-// solver (one move = one slide of any length) and the authentic
-// pars cross-checked against the per-card minima published in
-// Stamp, "Rush Hour and Dijkstra's Algorithm". Every level has
-// a fun themed name; the original card number survives only as
-// the small `jam` reference shown in the level menu. Difficulty
-// is shown as a colored dot (see DIFF_COLORS), not as a word.
+// ---------- Levels: a gentle "Fun" intro tier (levels 1-10,
+// best 2-6 moves, in the spirit of the old kid warm-ups) in
+// front of the full 40 original challenge cards, in card order
+// (levels 11-50): Beginner cards 1-10, Intermediate 11-20,
+// Advanced 21-30, Expert 31-40 — exactly how the board game
+// presents them, cliff and all (card 11 already needs 25 moves;
+// card 20 only 10). The Fun layouts are this game's own; their
+// pars (2,2,3,3,4,4,5,5,6,6) were verified with the same BFS
+// solver. Card layouts replicate the card set as documented in the
+// Ursinus CS 477 / Princeton COS 402 jam files (jams/1.txt ..
+// jams/40.txt, https://github.com/ursinus-cs477-f2023/HW2_RushHour),
+// cross-checked against Theiling's level 32 and the slide counts
+// in Stamp et al., "Rush Hour and Dijkstra's Algorithm"
+// (http://www.cs.sjsu.edu/~stamp/cv/papers/rh.pdf). No source
+// lists per-card vehicle colours, so the classic paint styles
+// below are assigned by this game, not copied from the cards.
+// Par = fewest moves (one slide of one vehicle any distance =
+// 1 move; hero reaching column 5 wins). Published pars exist
+// for only 16 cards (Princeton COS 402 for cards 1-5, SJSU
+// Table 1 for 12 cards); every par here was computed with a BFS
+// solver over the layouts below and matches all 16 published
+// values exactly, as do the BFS one-cell slide counts against
+// all 40 published slide minima. Each level keeps a themed
+// name; `jam` carries the original card number shown in the
+// menu. Difficulty is a colored dot (see DIFF_COLORS).
 // 
 // t = style, o = orientation, l = length, c/r = top-left cell (0..5)
 var LEVELS = [
-  { name:'First Drive', jam:'Warm-Up 1', diff:'Beginner', par:2, cars:[
+  // ---- Fun (levels 1-10): gentle intro, par 2-6 ----
+  { name:'First Drive', jam:'Fun 1', diff:'Fun', par:2, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
-    {t:'sky', o:'V', l:2, c:4, r:2},
-    {t:'taxi', o:'H', l:2, c:0, r:0},
-    {t:'mint', o:'V', l:2, c:0, r:4}
-  ]},
-  { name:'Puppy Pickup', jam:'Warm-Up 2', diff:'Beginner', par:3, cars:[
-    {t:'hero', o:'H', l:2, c:1, r:2},
-    {t:'grape', o:'V', l:2, c:3, r:0},
-    {t:'sky', o:'V', l:2, c:3, r:2},
+    {t:'taxi', o:'V', l:2, c:3, r:1},
+    {t:'sky', o:'H', l:2, c:0, r:0},
     {t:'mint', o:'H', l:2, c:3, r:4},
-    {t:'taxi', o:'H', l:2, c:0, r:0}
+    {t:'bus', o:'H', l:3, c:0, r:5},
+    {t:'sunny', o:'V', l:2, c:5, r:3}
   ]},
-  { name:'Ice Cream Run', jam:'Warm-Up 3', diff:'Beginner', par:4, cars:[
-    {t:'hero', o:'H', l:2, c:1, r:2},
-    {t:'taxi', o:'H', l:2, c:4, r:0},
-    {t:'lime', o:'V', l:2, c:3, r:0},
-    {t:'sky', o:'V', l:2, c:4, r:1},
-    {t:'mint', o:'H', l:2, c:3, r:3},
-    {t:'grape', o:'V', l:2, c:2, r:3},
-    {t:'pink', o:'H', l:2, c:0, r:5}
-  ]},
-  { name:'School Bus Dash', jam:'Warm-Up 4', diff:'Beginner', par:4, cars:[
+  { name:'Big Bus Shuffle', jam:'Fun 2', diff:'Fun', par:2, cars:[
     {t:'hero', o:'H', l:2, c:0, r:2},
-    {t:'sky', o:'V', l:2, c:3, r:2},
-    {t:'grape', o:'V', l:2, c:5, r:1},
-    {t:'mint', o:'H', l:2, c:4, r:3},
-    {t:'taxi', o:'H', l:2, c:4, r:0},
-    {t:'pink', o:'H', l:2, c:0, r:5}
+    {t:'bus', o:'V', l:3, c:4, r:0},
+    {t:'taxi', o:'H', l:2, c:0, r:0},
+    {t:'sky', o:'V', l:2, c:2, r:4},
+    {t:'mint', o:'H', l:2, c:0, r:5},
+    {t:'pink', o:'H', l:2, c:0, r:4},
+    {t:'grape', o:'V', l:2, c:5, r:3}
   ]},
-  { name:'Pizza Delivery Panic', jam:'Jam 1', diff:'Beginner', par:8, cars:[
+  { name:'Two Toll Booths', jam:'Fun 3', diff:'Fun', par:3, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'V', l:2, c:3, r:1},
+    {t:'sky', o:'V', l:2, c:5, r:2},
+    {t:'mint', o:'H', l:2, c:0, r:0},
+    {t:'pink', o:'H', l:2, c:3, r:5},
+    {t:'bus', o:'H', l:3, c:0, r:4}
+  ]},
+  { name:'Delivery Detour', jam:'Fun 4', diff:'Fun', par:3, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'truck', o:'V', l:3, c:3, r:0},
+    {t:'taxi', o:'H', l:2, c:2, r:3},
+    {t:'sky', o:'H', l:2, c:4, r:0},
+    {t:'mint', o:'V', l:2, c:5, r:3},
+    {t:'pink', o:'H', l:2, c:0, r:5},
+    {t:'sunny', o:'V', l:2, c:0, r:3}
+  ]},
+  { name:'Triple Scoop Traffic', jam:'Fun 5', diff:'Fun', par:4, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:2, r:1},
+    {t:'sky', o:'V', l:2, c:3, r:2},
+    {t:'mint', o:'V', l:2, c:5, r:1},
+    {t:'bus', o:'H', l:3, c:0, r:4},
+    {t:'pink', o:'H', l:2, c:3, r:5},
+    {t:'sunny', o:'H', l:2, c:0, r:0}
+  ]},
+  { name:'Market Day Maze', jam:'Fun 6', diff:'Fun', par:4, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'truck', o:'V', l:3, c:4, r:0},
+    {t:'taxi', o:'H', l:2, c:3, r:3},
+    {t:'sky', o:'V', l:2, c:2, r:3},
+    {t:'mint', o:'H', l:2, c:0, r:0},
+    {t:'pink', o:'H', l:2, c:0, r:5},
+    {t:'lime', o:'H', l:2, c:0, r:4},
+    {t:'grape', o:'V', l:2, c:5, r:0}
+  ]},
+  { name:'Double Delivery', jam:'Fun 7', diff:'Fun', par:5, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'truck', o:'V', l:3, c:3, r:0},
+    {t:'bus2', o:'V', l:3, c:5, r:0},
+    {t:'taxi', o:'H', l:2, c:2, r:3},
+    {t:'sky', o:'H', l:2, c:4, r:4},
+    {t:'mint', o:'H', l:2, c:0, r:0},
+    {t:'sunny', o:'H', l:2, c:0, r:5}
+  ]},
+  { name:'Ice Cream Truck Jam', jam:'Fun 8', diff:'Fun', par:5, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'V', l:2, c:3, r:1},
+    {t:'mint', o:'V', l:2, c:4, r:1},
+    {t:'truck', o:'V', l:3, c:5, r:0},
+    {t:'sky', o:'H', l:2, c:4, r:3},
+    {t:'bus', o:'H', l:3, c:0, r:5},
+    {t:'pink', o:'H', l:2, c:0, r:0},
+    {t:'sunny', o:'V', l:2, c:0, r:3}
+  ]},
+  { name:'Festival Float Jam', jam:'Fun 9', diff:'Fun', par:6, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'truck', o:'V', l:3, c:3, r:0},
+    {t:'taxi', o:'V', l:2, c:4, r:1},
+    {t:'bus', o:'V', l:3, c:5, r:0},
+    {t:'sky', o:'H', l:2, c:2, r:3},
+    {t:'pink', o:'H', l:2, c:4, r:4},
+    {t:'mint', o:'H', l:2, c:0, r:0},
+    {t:'sunny', o:'V', l:2, c:0, r:4}
+  ]},
+  { name:'Grand Parade Escape', jam:'Fun 10', diff:'Fun', par:6, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:2, r:1},
+    {t:'sky', o:'V', l:2, c:3, r:2},
+    {t:'mint', o:'V', l:2, c:4, r:1},
+    {t:'truck', o:'V', l:3, c:5, r:0},
+    {t:'pink', o:'H', l:2, c:4, r:3},
+    {t:'bus', o:'H', l:3, c:0, r:5},
+    {t:'sunny', o:'H', l:2, c:0, r:0},
+    {t:'grape', o:'V', l:2, c:0, r:3}
+  ]},
+  // ---- Beginner (levels 11-20 = cards 1-10) ----
+  { name:'Pizza Delivery Panic', jam:'Card 1', diff:'Beginner', par:8, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'bus', o:'V', l:3, c:0, r:1},
     {t:'taxi', o:'H', l:2, c:0, r:0},
@@ -899,7 +993,7 @@ var LEVELS = [
     {t:'mint', o:'H', l:2, c:4, r:4},
     {t:'bus', o:'V', l:3, c:5, r:0}
   ]},
-  { name:'Beach Day Traffic', jam:'Jam 2', diff:'Beginner', par:8, cars:[
+  { name:'Beach Day Traffic', jam:'Card 2', diff:'Beginner', par:8, cars:[
     {t:'hero', o:'H', l:2, c:0, r:2},
     {t:'taxi', o:'V', l:2, c:0, r:0},
     {t:'bus', o:'H', l:3, c:0, r:3},
@@ -912,7 +1006,15 @@ var LEVELS = [
     {t:'lime', o:'H', l:2, c:3, r:5},
     {t:'bus2', o:'V', l:3, c:5, r:1}
   ]},
-  { name:'Zoo Trip Jam', jam:'Jam 4', diff:'Beginner', par:9, cars:[
+  { name:'Pancake Stack Panic', jam:'Card 3', diff:'Beginner', par:14, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'H', l:2, c:1, r:3},
+    {t:'bus', o:'V', l:3, c:3, r:2},
+    {t:'sky', o:'V', l:2, c:1, r:4},
+    {t:'mint', o:'H', l:2, c:2, r:5},
+    {t:'bus2', o:'V', l:3, c:5, r:3}
+  ]},
+  { name:'Zoo Trip Jam', jam:'Card 4', diff:'Beginner', par:9, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'taxi', o:'V', l:2, c:2, r:3},
     {t:'bus', o:'H', l:3, c:3, r:3},
@@ -921,19 +1023,108 @@ var LEVELS = [
     {t:'bus2', o:'V', l:3, c:3, r:0},
     {t:'bus', o:'H', l:3, c:2, r:5}
   ]},
-  { name:'Rocket Launch Road', jam:'Jam 20', diff:'Intermediate', par:10, cars:[
+  { name:'Carnival Caravan', jam:'Card 5', diff:'Beginner', par:9, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'convert', o:'H', l:2, c:0, r:0},
+    {t:'truck', o:'V', l:3, c:4, r:1},
+    {t:'police', o:'H', l:2, c:4, r:5},
+    {t:'sunny', o:'V', l:2, c:0, r:4},
+    {t:'bus', o:'V', l:3, c:3, r:0},
+    {t:'taxi', o:'V', l:2, c:5, r:0},
+    {t:'bus2', o:'H', l:3, c:1, r:3},
+    {t:'sky', o:'H', l:2, c:4, r:4},
+    {t:'mint', o:'V', l:2, c:5, r:2},
+    {t:'truck', o:'V', l:3, c:0, r:1}
+  ]},
+  { name:'Bubble Bath Backup', jam:'Card 6', diff:'Beginner', par:9, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'H', l:2, c:0, r:0},
+    {t:'bus', o:'V', l:3, c:3, r:2},
+    {t:'sky', o:'V', l:2, c:0, r:4},
+    {t:'mint', o:'H', l:2, c:0, r:3},
+    {t:'bus2', o:'V', l:3, c:4, r:1},
+    {t:'grape', o:'V', l:2, c:3, r:0},
+    {t:'pink', o:'H', l:2, c:0, r:1},
+    {t:'lime', o:'V', l:2, c:2, r:3},
+    {t:'truck', o:'H', l:3, c:3, r:5},
+    {t:'bus', o:'V', l:3, c:5, r:1}
+  ]},
+  { name:'Rainbow Roadblock', jam:'Card 7', diff:'Beginner', par:13, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'grape', o:'V', l:2, c:1, r:0},
+    {t:'pink', o:'V', l:2, c:3, r:4},
+    {t:'lime', o:'V', l:2, c:5, r:2},
+    {t:'convert', o:'V', l:2, c:5, r:0},
+    {t:'police', o:'H', l:2, c:2, r:0},
+    {t:'sunny', o:'V', l:2, c:4, r:0},
+    {t:'taxi', o:'V', l:2, c:3, r:1},
+    {t:'sky', o:'H', l:2, c:2, r:3}
+  ]},
+  { name:'Barnyard Backup', jam:'Card 8', diff:'Beginner', par:12, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'convert', o:'H', l:2, c:3, r:0},
+    {t:'truck', o:'H', l:3, c:3, r:5},
+    {t:'police', o:'H', l:2, c:0, r:3},
+    {t:'sunny', o:'V', l:2, c:2, r:2},
+    {t:'bus', o:'V', l:3, c:5, r:0},
+    {t:'taxi', o:'H', l:2, c:2, r:1},
+    {t:'sky', o:'V', l:2, c:4, r:1},
+    {t:'mint', o:'V', l:2, c:3, r:2},
+    {t:'grape', o:'H', l:2, c:4, r:3},
+    {t:'bus2', o:'H', l:3, c:3, r:4},
+    {t:'pink', o:'H', l:2, c:0, r:4},
+    {t:'lime', o:'V', l:2, c:2, r:4},
+    {t:'convert', o:'H', l:2, c:0, r:5}
+  ]},
+  { name:'Penguin Parade Jam', jam:'Card 9', diff:'Beginner', par:12, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:1, r:0},
+    {t:'bus', o:'H', l:3, c:1, r:3},
+    {t:'sky', o:'V', l:2, c:5, r:2},
+    {t:'mint', o:'V', l:2, c:3, r:1},
+    {t:'bus2', o:'V', l:3, c:4, r:2},
+    {t:'grape', o:'H', l:2, c:2, r:0},
+    {t:'pink', o:'H', l:2, c:4, r:0},
+    {t:'lime', o:'H', l:2, c:4, r:1},
+    {t:'convert', o:'V', l:2, c:2, r:4},
+    {t:'truck', o:'V', l:3, c:0, r:3},
+    {t:'police', o:'V', l:2, c:5, r:4}
+  ]},
+  { name:'Cupcake Delivery Dash', jam:'Card 10', diff:'Beginner', par:17, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'grape', o:'H', l:2, c:0, r:0},
+    {t:'bus2', o:'H', l:3, c:1, r:3},
+    {t:'pink', o:'H', l:2, c:4, r:4},
+    {t:'lime', o:'H', l:2, c:0, r:1},
+    {t:'truck', o:'V', l:3, c:5, r:1},
+    {t:'convert', o:'V', l:2, c:2, r:0},
+    {t:'police', o:'H', l:2, c:4, r:0},
+    {t:'sunny', o:'V', l:2, c:3, r:4},
+    {t:'taxi', o:'H', l:2, c:0, r:5},
+    {t:'bus', o:'V', l:3, c:0, r:2},
+    {t:'sky', o:'H', l:2, c:4, r:5}
+  ]},
+  { name:'Jungle Jeep Jam', jam:'Card 11', diff:'Intermediate', par:25, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'convert', o:'H', l:2, c:1, r:0},
+    {t:'truck', o:'H', l:3, c:3, r:3},
+    {t:'bus', o:'H', l:3, c:2, r:5},
+    {t:'bus2', o:'V', l:3, c:0, r:0},
+    {t:'police', o:'V', l:2, c:2, r:3},
+    {t:'sunny', o:'V', l:2, c:5, r:4},
+    {t:'truck', o:'V', l:3, c:3, r:0}
+  ]},
+  { name:'Pirate Port Pile-Up', jam:'Card 12', diff:'Intermediate', par:17, cars:[
     {t:'hero', o:'H', l:2, c:0, r:2},
     {t:'taxi', o:'V', l:2, c:0, r:0},
-    {t:'bus', o:'H', l:3, c:3, r:5},
-    {t:'sky', o:'H', l:2, c:3, r:4},
-    {t:'mint', o:'V', l:2, c:2, r:2},
-    {t:'truck', o:'H', l:3, c:3, r:0},
-    {t:'grape', o:'H', l:2, c:1, r:1},
-    {t:'sunny', o:'V', l:2, c:3, r:1},
-    {t:'pink', o:'V', l:2, c:2, r:4},
-    {t:'bus2', o:'V', l:3, c:5, r:2}
+    {t:'bus', o:'H', l:3, c:3, r:3},
+    {t:'truck', o:'H', l:3, c:0, r:5},
+    {t:'bus2', o:'V', l:3, c:5, r:0},
+    {t:'sky', o:'H', l:2, c:1, r:0},
+    {t:'mint', o:'V', l:2, c:4, r:4},
+    {t:'bus', o:'V', l:3, c:2, r:1}
   ]},
-  { name:'Dinosaur Parade', jam:'Jam 13', diff:'Intermediate', par:16, cars:[
+  { name:'Dinosaur Parade', jam:'Card 13', diff:'Intermediate', par:16, cars:[
     {t:'hero', o:'H', l:2, c:3, r:2},
     {t:'taxi', o:'H', l:2, c:0, r:0},
     {t:'sky', o:'H', l:2, c:4, r:4},
@@ -948,17 +1139,7 @@ var LEVELS = [
     {t:'police', o:'H', l:2, c:1, r:5},
     {t:'taxi', o:'H', l:2, c:4, r:5}
   ]},
-  { name:'Pirate Port Pile-Up', jam:'Jam 12', diff:'Intermediate', par:17, cars:[
-    {t:'hero', o:'H', l:2, c:0, r:2},
-    {t:'taxi', o:'V', l:2, c:0, r:0},
-    {t:'bus', o:'H', l:3, c:3, r:3},
-    {t:'truck', o:'H', l:3, c:0, r:5},
-    {t:'bus2', o:'V', l:3, c:5, r:0},
-    {t:'sky', o:'H', l:2, c:1, r:0},
-    {t:'mint', o:'V', l:2, c:4, r:4},
-    {t:'bus', o:'V', l:3, c:2, r:1}
-  ]},
-  { name:'Superhero City Snarl', jam:'Jam 14', diff:'Intermediate', par:17, cars:[
+  { name:'Superhero City Snarl', jam:'Card 14', diff:'Intermediate', par:17, cars:[
     {t:'hero', o:'H', l:2, c:2, r:2},
     {t:'taxi', o:'H', l:2, c:0, r:0},
     {t:'sky', o:'H', l:2, c:4, r:4},
@@ -972,7 +1153,61 @@ var LEVELS = [
     {t:'taxi', o:'V', l:2, c:2, r:4},
     {t:'sky', o:'H', l:2, c:2, r:3}
   ]},
-  { name:'Dragon Bridge Jam', jam:'Jam 19', diff:'Intermediate', par:22, cars:[
+  { name:'Robot Roadblock', jam:'Card 15', diff:'Intermediate', par:23, cars:[
+    {t:'hero', o:'H', l:2, c:2, r:2},
+    {t:'taxi', o:'H', l:2, c:1, r:0},
+    {t:'bus', o:'V', l:3, c:0, r:2},
+    {t:'sky', o:'V', l:2, c:3, r:3},
+    {t:'mint', o:'H', l:2, c:2, r:1},
+    {t:'bus2', o:'V', l:3, c:4, r:1},
+    {t:'grape', o:'H', l:2, c:3, r:0},
+    {t:'pink', o:'H', l:2, c:0, r:1},
+    {t:'lime', o:'V', l:2, c:2, r:3},
+    {t:'convert', o:'H', l:2, c:4, r:4},
+    {t:'truck', o:'V', l:3, c:5, r:1},
+    {t:'bus', o:'V', l:3, c:1, r:2},
+    {t:'police', o:'H', l:2, c:1, r:5},
+    {t:'sunny', o:'H', l:2, c:3, r:5}
+  ]},
+  { name:'Mermaid Lagoon Lockup', jam:'Card 16', diff:'Intermediate', par:21, cars:[
+    {t:'hero', o:'H', l:2, c:3, r:2},
+    {t:'grape', o:'H', l:2, c:0, r:0},
+    {t:'bus2', o:'H', l:3, c:3, r:3},
+    {t:'pink', o:'V', l:2, c:1, r:2},
+    {t:'lime', o:'V', l:2, c:0, r:1},
+    {t:'truck', o:'V', l:3, c:5, r:0},
+    {t:'convert', o:'H', l:2, c:2, r:0},
+    {t:'police', o:'V', l:2, c:4, r:0},
+    {t:'sunny', o:'H', l:2, c:2, r:1},
+    {t:'taxi', o:'H', l:2, c:0, r:5},
+    {t:'bus', o:'V', l:3, c:2, r:2}
+  ]},
+  { name:'Fire Truck Frenzy', jam:'Card 17', diff:'Intermediate', par:24, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'convert', o:'V', l:2, c:0, r:0},
+    {t:'truck', o:'H', l:3, c:0, r:4},
+    {t:'police', o:'V', l:2, c:4, r:4},
+    {t:'sunny', o:'V', l:2, c:2, r:2},
+    {t:'bus', o:'H', l:3, c:1, r:0},
+    {t:'taxi', o:'H', l:2, c:2, r:1},
+    {t:'sky', o:'H', l:2, c:4, r:1},
+    {t:'mint', o:'H', l:2, c:0, r:3},
+    {t:'grape', o:'V', l:2, c:5, r:4},
+    {t:'bus2', o:'V', l:3, c:3, r:3},
+    {t:'truck', o:'H', l:3, c:0, r:5}
+  ]},
+  { name:'Snowman Street Snarl', jam:'Card 18', diff:'Intermediate', par:25, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'H', l:2, c:0, r:0},
+    {t:'bus', o:'H', l:3, c:1, r:3},
+    {t:'bus2', o:'H', l:3, c:0, r:5},
+    {t:'sky', o:'H', l:2, c:1, r:4},
+    {t:'truck', o:'V', l:3, c:3, r:0},
+    {t:'mint', o:'V', l:2, c:2, r:0},
+    {t:'grape', o:'H', l:2, c:0, r:1},
+    {t:'bus', o:'V', l:3, c:0, r:2}
+  ]},
+  { name:'Dragon Bridge Jam', jam:'Card 19', diff:'Intermediate', par:22, cars:[
     {t:'hero', o:'H', l:2, c:2, r:2},
     {t:'taxi', o:'V', l:2, c:2, r:0},
     {t:'sky', o:'V', l:2, c:4, r:3},
@@ -982,19 +1217,28 @@ var LEVELS = [
     {t:'sunny', o:'V', l:2, c:4, r:1},
     {t:'pink', o:'H', l:2, c:2, r:3}
   ]},
-  { name:'Volcano Escape Route', jam:'Jam 24', diff:'Advanced', par:25, cars:[
-    {t:'hero', o:'H', l:2, c:2, r:2},
-    {t:'taxi', o:'V', l:2, c:2, r:0},
-    {t:'sky', o:'H', l:2, c:0, r:5},
-    {t:'mint', o:'H', l:2, c:1, r:3},
-    {t:'grape', o:'V', l:2, c:0, r:2},
-    {t:'bus', o:'H', l:3, c:0, r:4},
-    {t:'sunny', o:'H', l:2, c:3, r:0},
-    {t:'pink', o:'V', l:2, c:1, r:1},
-    {t:'lime', o:'V', l:2, c:4, r:2},
-    {t:'convert', o:'V', l:2, c:4, r:4}
+  { name:'Rocket Launch Road', jam:'Card 20', diff:'Intermediate', par:10, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:0, r:0},
+    {t:'bus', o:'H', l:3, c:3, r:5},
+    {t:'sky', o:'H', l:2, c:3, r:4},
+    {t:'mint', o:'V', l:2, c:2, r:2},
+    {t:'truck', o:'H', l:3, c:3, r:0},
+    {t:'grape', o:'H', l:2, c:1, r:1},
+    {t:'sunny', o:'V', l:2, c:3, r:1},
+    {t:'pink', o:'V', l:2, c:2, r:4},
+    {t:'bus2', o:'V', l:3, c:5, r:2}
   ]},
-  { name:'Haunted Highway', jam:'Jam 22', diff:'Advanced', par:26, cars:[
+  { name:'Castle Drawbridge Jam', jam:'Card 21', diff:'Advanced', par:21, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'H', l:2, c:0, r:0},
+    {t:'bus', o:'H', l:3, c:1, r:3},
+    {t:'bus2', o:'H', l:3, c:3, r:5},
+    {t:'truck', o:'V', l:3, c:3, r:0},
+    {t:'sky', o:'V', l:2, c:2, r:0},
+    {t:'bus', o:'V', l:3, c:0, r:1}
+  ]},
+  { name:'Haunted Highway', jam:'Card 22', diff:'Advanced', par:26, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'taxi', o:'V', l:2, c:2, r:0},
     {t:'bus', o:'H', l:3, c:1, r:5},
@@ -1008,7 +1252,31 @@ var LEVELS = [
     {t:'bus2', o:'V', l:3, c:3, r:1},
     {t:'convert', o:'V', l:2, c:5, r:4}
   ]},
-  { name:'Treasure Map Traffic', jam:'Jam 25', diff:'Advanced', par:27, cars:[
+  { name:'Lighthouse Lane Lockup', jam:'Card 23', diff:'Advanced', par:29, cars:[
+    {t:'hero', o:'H', l:2, c:3, r:2},
+    {t:'convert', o:'V', l:2, c:2, r:1},
+    {t:'truck', o:'H', l:3, c:2, r:5},
+    {t:'police', o:'H', l:2, c:4, r:4},
+    {t:'sunny', o:'V', l:2, c:3, r:3},
+    {t:'bus', o:'H', l:3, c:2, r:0},
+    {t:'taxi', o:'H', l:2, c:3, r:1},
+    {t:'sky', o:'V', l:2, c:2, r:3},
+    {t:'mint', o:'H', l:2, c:4, r:3},
+    {t:'bus2', o:'V', l:3, c:5, r:0}
+  ]},
+  { name:'Volcano Escape Route', jam:'Card 24', diff:'Advanced', par:25, cars:[
+    {t:'hero', o:'H', l:2, c:2, r:2},
+    {t:'taxi', o:'V', l:2, c:2, r:0},
+    {t:'sky', o:'H', l:2, c:0, r:5},
+    {t:'mint', o:'H', l:2, c:1, r:3},
+    {t:'grape', o:'V', l:2, c:0, r:2},
+    {t:'bus', o:'H', l:3, c:0, r:4},
+    {t:'sunny', o:'H', l:2, c:3, r:0},
+    {t:'pink', o:'V', l:2, c:1, r:1},
+    {t:'lime', o:'V', l:2, c:4, r:2},
+    {t:'convert', o:'V', l:2, c:4, r:4}
+  ]},
+  { name:'Treasure Map Traffic', jam:'Card 25', diff:'Advanced', par:27, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'taxi', o:'H', l:2, c:0, r:0},
     {t:'bus', o:'H', l:3, c:1, r:3},
@@ -1023,7 +1291,7 @@ var LEVELS = [
     {t:'convert', o:'H', l:2, c:4, r:4},
     {t:'police', o:'H', l:2, c:4, r:5}
   ]},
-  { name:'Wizard Wand Way', jam:'Jam 26', diff:'Advanced', par:28, cars:[
+  { name:'Wizard Wand Way', jam:'Card 26', diff:'Advanced', par:28, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'taxi', o:'V', l:2, c:1, r:0},
     {t:'sky', o:'H', l:2, c:3, r:5},
@@ -1037,7 +1305,7 @@ var LEVELS = [
     {t:'truck', o:'H', l:3, c:1, r:3},
     {t:'bus2', o:'V', l:3, c:4, r:1}
   ]},
-  { name:'Knight Castle Crawl', jam:'Jam 27', diff:'Advanced', par:28, cars:[
+  { name:'Knight Castle Crawl', jam:'Card 27', diff:'Advanced', par:28, cars:[
     {t:'hero', o:'H', l:2, c:0, r:2},
     {t:'taxi', o:'V', l:2, c:0, r:0},
     {t:'bus', o:'H', l:3, c:3, r:5},
@@ -1049,7 +1317,47 @@ var LEVELS = [
     {t:'pink', o:'H', l:2, c:3, r:3},
     {t:'bus2', o:'V', l:3, c:5, r:2}
   ]},
-  { name:'Space Station Gridlock', jam:'Jam 31', diff:'Expert', par:37, cars:[
+  { name:'Monster Truck Mayhem', jam:'Card 28', diff:'Advanced', par:30, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'grape', o:'V', l:2, c:3, r:0},
+    {t:'bus2', o:'H', l:3, c:2, r:4},
+    {t:'pink', o:'H', l:2, c:0, r:5},
+    {t:'lime', o:'V', l:2, c:1, r:3},
+    {t:'truck', o:'H', l:3, c:0, r:0},
+    {t:'convert', o:'H', l:2, c:4, r:1},
+    {t:'police', o:'V', l:2, c:0, r:3},
+    {t:'sunny', o:'H', l:2, c:3, r:3},
+    {t:'taxi', o:'H', l:2, c:2, r:5},
+    {t:'bus', o:'V', l:3, c:2, r:1},
+    {t:'bus2', o:'V', l:3, c:5, r:3}
+  ]},
+  { name:'Hot Air Balloon Backup', jam:'Card 29', diff:'Advanced', par:31, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'convert', o:'V', l:2, c:2, r:1},
+    {t:'truck', o:'H', l:3, c:0, r:5},
+    {t:'police', o:'H', l:2, c:1, r:4},
+    {t:'sunny', o:'H', l:2, c:1, r:3},
+    {t:'bus', o:'H', l:3, c:0, r:0},
+    {t:'taxi', o:'V', l:2, c:5, r:2},
+    {t:'sky', o:'V', l:2, c:0, r:3},
+    {t:'mint', o:'H', l:2, c:3, r:3},
+    {t:'grape', o:'V', l:2, c:3, r:4},
+    {t:'bus2', o:'V', l:3, c:4, r:0},
+    {t:'pink', o:'V', l:2, c:5, r:4}
+  ]},
+  { name:'Submarine Street Jam', jam:'Card 30', diff:'Advanced', par:32, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'taxi', o:'V', l:2, c:2, r:0},
+    {t:'bus', o:'V', l:3, c:5, r:3},
+    {t:'sky', o:'H', l:2, c:2, r:5},
+    {t:'mint', o:'H', l:2, c:2, r:3},
+    {t:'bus2', o:'V', l:3, c:0, r:0},
+    {t:'grape', o:'V', l:2, c:3, r:1},
+    {t:'pink', o:'H', l:2, c:0, r:3},
+    {t:'lime', o:'H', l:2, c:0, r:5},
+    {t:'truck', o:'H', l:3, c:3, r:0}
+  ]},
+  { name:'Space Station Gridlock', jam:'Card 31', diff:'Expert', par:37, cars:[
     {t:'hero', o:'H', l:2, c:1, r:2},
     {t:'taxi', o:'H', l:2, c:0, r:0},
     {t:'bus', o:'V', l:3, c:2, r:3},
@@ -1062,7 +1370,90 @@ var LEVELS = [
     {t:'bus2', o:'H', l:3, c:3, r:5},
     {t:'bus', o:'V', l:3, c:5, r:2}
   ]},
-  { name:'Thunder Mountain Pass', jam:'Jam 38', diff:'Expert', par:48, cars:[
+  { name:'Moonlight Motorway', jam:'Card 32', diff:'Expert', par:37, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'convert', o:'H', l:2, c:0, r:0},
+    {t:'police', o:'H', l:2, c:0, r:5},
+    {t:'sunny', o:'H', l:2, c:3, r:3},
+    {t:'taxi', o:'V', l:2, c:0, r:3},
+    {t:'truck', o:'V', l:3, c:2, r:0},
+    {t:'sky', o:'V', l:2, c:3, r:0},
+    {t:'mint', o:'H', l:2, c:4, r:0},
+    {t:'grape', o:'H', l:2, c:1, r:3},
+    {t:'pink', o:'V', l:2, c:3, r:4},
+    {t:'bus', o:'V', l:3, c:5, r:3}
+  ]},
+  { name:'Crystal Cave Crawl', jam:'Card 33', diff:'Expert', par:40, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:1, r:0},
+    {t:'bus', o:'H', l:3, c:0, r:5},
+    {t:'sky', o:'H', l:2, c:1, r:4},
+    {t:'mint', o:'H', l:2, c:1, r:3},
+    {t:'bus2', o:'V', l:3, c:2, r:0},
+    {t:'grape', o:'H', l:2, c:4, r:0},
+    {t:'pink', o:'V', l:2, c:4, r:4},
+    {t:'lime', o:'H', l:2, c:3, r:3},
+    {t:'convert', o:'V', l:2, c:3, r:4},
+    {t:'truck', o:'V', l:3, c:5, r:3},
+    {t:'police', o:'V', l:2, c:0, r:3}
+  ]},
+  { name:'Lightning Lane Lockup', jam:'Card 34', diff:'Expert', par:43, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'grape', o:'V', l:2, c:0, r:0},
+    {t:'bus2', o:'H', l:3, c:0, r:3},
+    {t:'pink', o:'H', l:2, c:4, r:4},
+    {t:'lime', o:'V', l:2, c:3, r:3},
+    {t:'truck', o:'H', l:3, c:3, r:0},
+    {t:'convert', o:'V', l:2, c:3, r:1},
+    {t:'police', o:'V', l:2, c:4, r:2},
+    {t:'sunny', o:'V', l:2, c:2, r:4},
+    {t:'taxi', o:'H', l:2, c:3, r:5},
+    {t:'bus', o:'V', l:3, c:5, r:1},
+    {t:'sky', o:'H', l:2, c:0, r:5}
+  ]},
+  { name:'Ghost Town Gridlock', jam:'Card 35', diff:'Expert', par:43, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'convert', o:'H', l:2, c:3, r:0},
+    {t:'truck', o:'H', l:3, c:1, r:3},
+    {t:'police', o:'V', l:2, c:4, r:4},
+    {t:'sunny', o:'H', l:2, c:1, r:4},
+    {t:'bus', o:'V', l:3, c:2, r:0},
+    {t:'taxi', o:'V', l:2, c:3, r:1},
+    {t:'sky', o:'V', l:2, c:0, r:3},
+    {t:'mint', o:'V', l:2, c:3, r:4},
+    {t:'grape', o:'H', l:2, c:0, r:5},
+    {t:'bus2', o:'V', l:3, c:5, r:0}
+  ]},
+  { name:'Unicorn U-Turn Jam', jam:'Card 36', diff:'Expert', par:44, cars:[
+    {t:'hero', o:'H', l:2, c:2, r:2},
+    {t:'taxi', o:'H', l:2, c:4, r:0},
+    {t:'bus', o:'V', l:3, c:5, r:1},
+    {t:'sky', o:'H', l:2, c:4, r:4},
+    {t:'mint', o:'V', l:2, c:3, r:3},
+    {t:'bus2', o:'V', l:3, c:0, r:0},
+    {t:'grape', o:'V', l:2, c:1, r:1},
+    {t:'pink', o:'H', l:2, c:2, r:1},
+    {t:'lime', o:'V', l:2, c:2, r:4},
+    {t:'convert', o:'H', l:2, c:0, r:5},
+    {t:'truck', o:'H', l:3, c:1, r:0},
+    {t:'bus', o:'H', l:3, c:0, r:3}
+  ]},
+  { name:'Fossil Freeway Frenzy', jam:'Card 37', diff:'Expert', par:47, cars:[
+    {t:'hero', o:'H', l:2, c:1, r:2},
+    {t:'grape', o:'H', l:2, c:0, r:0},
+    {t:'bus2', o:'V', l:3, c:0, r:2},
+    {t:'pink', o:'H', l:2, c:4, r:4},
+    {t:'lime', o:'H', l:2, c:0, r:1},
+    {t:'truck', o:'V', l:3, c:4, r:1},
+    {t:'convert', o:'V', l:2, c:2, r:0},
+    {t:'police', o:'H', l:2, c:4, r:0},
+    {t:'sunny', o:'V', l:2, c:3, r:4},
+    {t:'taxi', o:'H', l:2, c:0, r:5},
+    {t:'bus', o:'V', l:3, c:5, r:1},
+    {t:'bus2', o:'H', l:3, c:1, r:3},
+    {t:'sky', o:'H', l:2, c:4, r:5}
+  ]},
+  { name:'Thunder Mountain Pass', jam:'Card 38', diff:'Expert', par:48, cars:[
     {t:'hero', o:'H', l:2, c:0, r:2},
     {t:'taxi', o:'V', l:2, c:0, r:0},
     {t:'bus', o:'H', l:3, c:3, r:5},
@@ -1075,7 +1466,21 @@ var LEVELS = [
     {t:'lime', o:'H', l:2, c:3, r:4},
     {t:'bus2', o:'V', l:3, c:5, r:2}
   ]},
-  { name:'The Great Escape', jam:'Jam 40', diff:'Expert', par:51, cars:[
+  { name:'Galaxy Gridlock', jam:'Card 39', diff:'Expert', par:50, cars:[
+    {t:'hero', o:'H', l:2, c:0, r:2},
+    {t:'taxi', o:'V', l:2, c:2, r:0},
+    {t:'bus', o:'V', l:3, c:5, r:2},
+    {t:'sky', o:'V', l:2, c:0, r:4},
+    {t:'mint', o:'H', l:2, c:0, r:3},
+    {t:'bus2', o:'H', l:3, c:3, r:0},
+    {t:'grape', o:'V', l:2, c:3, r:1},
+    {t:'pink', o:'V', l:2, c:2, r:2},
+    {t:'lime', o:'H', l:2, c:3, r:3},
+    {t:'convert', o:'V', l:2, c:1, r:4},
+    {t:'police', o:'H', l:2, c:2, r:4},
+    {t:'sunny', o:'H', l:2, c:2, r:5}
+  ]},
+  { name:'The Great Escape', jam:'Card 40', diff:'Expert', par:51, cars:[
     {t:'hero', o:'H', l:2, c:3, r:2},
     {t:'taxi', o:'H', l:2, c:1, r:0},
     {t:'bus', o:'H', l:3, c:0, r:3},
@@ -1138,9 +1543,11 @@ var PLAYERS = [
 ];
 
 // Difficulty is shown as a color, never a word, on the top bar:
-// green = Beginner, yellow = Intermediate, orange = Advanced,
-// red = Expert. The ☰ menu carries the legend for these dots.
-var DIFF_COLORS = {Beginner:'#22c55e', Intermediate:'#eab308', Advanced:'#f97316', Expert:'#ef4444'};
+// purple = Fun (levels 1-10), then the physical card tiers —
+// green = Beginner (cards 1-10), orange = Intermediate (11-20),
+// blue = Advanced (21-30), red = Expert (31-40). The ☰ menu
+// carries the legend.
+var DIFF_COLORS = {Fun:'#a855f7', Beginner:'#22c55e', Intermediate:'#f97316', Advanced:'#3b82f6', Expert:'#ef4444'};
 
 // ---------- Game state ----------
 var state = {
@@ -1300,7 +1707,7 @@ window.__rhStart2D=function(reason){
   if(twoDStarted) return;
   twoDStarted=true;
   window.__rhMode2D=true; window.__rhMode3D=false;
-  if(window.console&&console.log) console.log('Rush Hour — switching to 2D Canvas mode ('+reason+')');
+  if(window.console&&console.log) console.log('Traffic Jam — switching to 2D Canvas mode ('+reason+')');
   var $2=function(id){return document.getElementById(id);};
   var dark2=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
   var reduced2=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1403,6 +1810,12 @@ window.__rhStart2D=function(reason){
   function buildLevelButtons2(){
     var wrap=$2('level-btns'); wrap.innerHTML='';
     LEVELS.forEach(function(lv,i){
+      if(i%10===0){
+        var gh=document.createElement('div');
+        gh.className='lvl-group';
+        gh.innerHTML='<span class="lg-dot" style="background:'+DIFF_COLORS[lv.diff]+'"></span>'+lv.diff+(lv.diff==='Fun' ? ' · levels 1–10' : ' · cards '+(i-9)+'–'+i);
+        wrap.appendChild(gh);
+      }
       var b=document.createElement('button');
       b.className='lvl-row'+(i===state.level?' sel':'');
       b.innerHTML='<span class="lr-num">'+(i+1)+'</span><span class="lr-dot" style="background:'+DIFF_COLORS[lv.diff]+'"></span><span class="lr-name">'+
@@ -1492,7 +1905,7 @@ window.__rhStart2D=function(reason){
   }
   function refreshGarage2(){
     var hg=$2('hero-grid'); hg.innerHTML='';
-    var opts=[{k:'hero', name:'Red Rocket', from:'Classic Rush Hour', sw:['#e8323e','#8f1d28']}];
+    var opts=[{k:'hero', name:'Red Rocket', from:'Classic Traffic Jam', sw:['#e8323e','#8f1d28']}];
     FAMOUS_ORDER.forEach(function(k){ opts.push({k:k, name:FAMOUS[k].name, from:FAMOUS[k].from, sw:FAMOUS[k].sw}); });
     opts.forEach(function(o){
       var b=carBtn2(o.k,o.name,o.from,o.sw);
@@ -1541,7 +1954,7 @@ window.__rhStart2D=function(reason){
     $2('btn-classic').addEventListener('click', function(){
       FAMOUS_ORDER.forEach(function(k){ state.stars[k]=false; });
       state.heroSkin='hero';
-      applySkins(); refreshGarage2(); toast2('Classic Jam — the original Rush Hour fleet.');
+      applySkins(); refreshGarage2(); toast2('Classic Jam — the classic Traffic Jam fleet.');
     });
     $2('btn-rotl').style.display='none';
     $2('btn-rotr').style.display='none';
@@ -1855,7 +2268,7 @@ if(!window.THREE){
 }
 var glCanvas=document.createElement('canvas');
 glCanvas.id='gl-canvas';
-glCanvas.setAttribute('aria-label','Rush Hour 3D board');
+glCanvas.setAttribute('aria-label','Traffic Jam board');
 container.appendChild(glCanvas);
 glCanvas.addEventListener('webglcontextlost', function(e){
   e.preventDefault(); /* allows a restore event to fire */
@@ -1875,7 +2288,7 @@ try{
   renderer=new THREE.WebGLRenderer({canvas:glCanvas, antialias:true});
 }catch(ea){ rendererError=ea; renderer=null; }
 if(!renderer){
-  if(window.console&&console.error) console.error('Rush Hour — WebGL renderer creation failed, using 2D mode:', rendererError);
+  if(window.console&&console.error) console.error('Traffic Jam — WebGL renderer creation failed, using 2D mode:', rendererError);
   window.__rhContextEvent='renderer creation failed: '+((rendererError&&rendererError.message)||'unknown error');
   window.__rhStart2D('renderer-creation-failed');
   return;
@@ -1895,7 +2308,12 @@ scene.fog=new THREE.Fog(darkMode?0x1a2340:0x9ecfec, 26, 46);
 
 var camera=new THREE.PerspectiveCamera(42,1,0.1,120);
 var camTarget=new THREE.Vector3(0,0,0.2);
-var camAz=0, camAzGoal=0, camDist=11.5, camDistGoal=11.5;
+/* Default view: one counter-clockwise rotate step (-36°) from
+   head-on, so the board sits as a diamond with the exit gate up at
+   the top-right — the angle picked as the better default
+   (2026-12-14 screenshot). The ↺/↻ buttons still step ±36° from
+   here, so one ↻ click returns to the old head-on view. */
+var camAz=-Math.PI/5, camAzGoal=-Math.PI/5, camDist=11.5, camDistGoal=11.5;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Environment reflections are generated NOW, synchronously, before
@@ -2721,6 +3139,12 @@ function updateHUD(){
 function buildLevelButtons(){
   var wrap=$('level-btns'); wrap.innerHTML='';
   LEVELS.forEach(function(lv,i){
+    if(i%10===0){
+      var gh=document.createElement('div');
+      gh.className='lvl-group';
+      gh.innerHTML='<span class="lg-dot" style="background:'+DIFF_COLORS[lv.diff]+'"></span>'+lv.diff+(lv.diff==='Fun' ? ' · levels 1–10' : ' · cards '+(i-9)+'–'+i);
+      wrap.appendChild(gh);
+    }
     var b=document.createElement('button');
     b.className='lvl-row'+(i===state.level?' sel':'');
     b.innerHTML='<span class="lr-num">'+(i+1)+'</span><span class="lr-dot" style="background:'+DIFF_COLORS[lv.diff]+'"></span><span class="lr-name">'+
@@ -2748,7 +3172,7 @@ function carBtn(k, name, from, sw){
 }
 function refreshGarage(){
   var hg=$('hero-grid'); hg.innerHTML='';
-  var opts=[{k:'hero', name:'Red Rocket', from:'Classic Rush Hour', sw:['#e8323e','#8f1d28']}];
+  var opts=[{k:'hero', name:'Red Rocket', from:'Classic Traffic Jam', sw:['#e8323e','#8f1d28']}];
   FAMOUS_ORDER.forEach(function(k){ opts.push({k:k, name:FAMOUS[k].name, from:FAMOUS[k].from, sw:FAMOUS[k].sw}); });
   opts.forEach(function(o){
     var b=carBtn(o.k,o.name,o.from,o.sw);
@@ -2785,7 +3209,7 @@ $('btn-allstars').addEventListener('click', function(){
 $('btn-classic').addEventListener('click', function(){
   FAMOUS_ORDER.forEach(function(k){ state.stars[k]=false; });
   state.heroSkin='hero';
-  applyGarageChange(); toast('Classic Jam — the original Rush Hour fleet.');
+  applyGarageChange(); toast('Classic Jam — the classic Traffic Jam fleet.');
 });
 
 $('btn-undo').addEventListener('click', function(){
@@ -3017,7 +3441,7 @@ function animate(){
          and keep the game playable. The failure is still noted
          for the error report. */
       window.__rhContextEvent='first-frame render failed: '+((err&&err.message)||err);
-      if(window.console&&console.error) console.error('Rush Hour — first 3D frame failed, switching to 2D mode:', err);
+      if(window.console&&console.error) console.error('Traffic Jam — first 3D frame failed, switching to 2D mode:', err);
       window.__rhStart2D('first-frame-render-failed');
       return;
     }
